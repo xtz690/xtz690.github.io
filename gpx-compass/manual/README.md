@@ -1,31 +1,19 @@
 # GPX Compass 操作マニュアルの更新
 
-本文の正本は公開リポジトリの [`_includes/gpx-compass-manual.md`](../../_includes/gpx-compass-manual.md) です。
-このMarkdownを編集して `main` にpushすると、GitHub PagesのJekyllビルドが公開ページを更新します。
-生成HTMLの保存やNode.jsによる再生成は不要です。
+[操作マニュアル](https://xtz690.github.io/gpx-compass/manual/)と[第1章 クイックスタート](https://xtz690.github.io/gpx-compass/manual/#quick-start)の本文は、公開リポジトリの [Markdown 原稿](../../_includes/gpx-compass-manual.md) で一元管理します。アプリ側に本文のコピーは置きません。
 
-## 編集するとき
+## 更新の流れ
 
-1. `_includes/gpx-compass-manual.md` の本文を変更します。先頭のタイトル、対象OS・言語、更新日の3段落は維持し、更新日を修正します。ページの見出し・更新日はこの原稿から自動で表示します。
-2. 本文の日本語、章のアンカー、リンク、表の列を確認してコミット・pushします。
-3. Pagesのビルド成功と公開URLの本文への反映を確認します。スマートフォン幅では表の横スクロールも確認します。
+1. 一般公開版の日本語画面と操作を照合します。配布前の機能や開発専用の操作は掲載しません。第1章は出発前から走行記録の保存までに絞り、詳しい説明は各章へリンクします。
+2. 原稿の先頭3段落（タイトル、対象OS・版・言語、更新日）を維持し、版と日付を更新します。既存のリンク先になる章アンカーは残します。
+3. 画像は [images/](images/) に置きます。端末の通知、位置、氏名、キー、招待情報、開発用の操作バーが写っていないか確認します。提供元の表示は残します。原稿では既存の図を参考に、画像の公開URL、実寸、代替テキスト、機種別の説明を記載します。横画面の図は `class="wide"` を使います。
+4. リポジトリのルートで `jekyll serve` を実行し、第1章への移動、目次、旧URL、図の拡大、表の横スクロール、印刷表示を確認します。スマートフォン幅とPC幅で確認してください。
+5. 公開時はレビュー後に `main` へ反映します。GitHub Pagesのビルド成功後、本文、画像、[Markdown版](https://xtz690.github.io/gpx-compass/manual/USER_MANUAL.md) を確認します。
 
-既存の章アンカーは外部リンクにも使うため維持します。UTF-8（BOMなし）で保存してください。
-アプリ側の `docs/USER_MANUAL.md` は実装照合用の控えです。公開原稿を変更したら必要に応じて控えにも反映します。
+## ページの仕組み
 
-## 構成
+- [旧クイックスタート入口](../index.html) はアプリの「使い方」のURLを維持し、第1章または旧リンクに対応する章に移動します。
+- [マニュアル入口](index.html) は [レイアウト](../../_layouts/manual.html) と [スタイル](../../assets/css/manual.css) で本文を表示します。HTMLでは画像URLを相対パスに変換し、必要に応じて読み込みます。
+- [ダウンロード用テンプレート](download.txt) は原稿をそのまま出力します。サイトから離れて読めるよう、原稿中の画像は絶対URLで参照します。画像の表示には通信が必要です。
 
-- `_includes/gpx-compass-manual.md`: HTMLとダウンロード用Markdownで共用する唯一の本文。
-- `gpx-compass/manual/index.html`: Jekyllのレイアウトを指定する短い入口。生成HTMLではありません。
-- `_layouts/manual.html`: 原稿をMarkdownから変換し、ヘッダー・目次・表・フッターを配置するテンプレート。
-- `assets/css/manual.css`: PC・スマートフォン・印刷向けの表示。
-- `gpx-compass/manual/download.txt`: 同じ原稿を変換せずにMarkdownのURLへ出力するJekyllテンプレート。
-- `_config.yml`: JekyllのMarkdownと公開対象の設定。
-
-閲覧URL: https://xtz690.github.io/gpx-compass/manual/
-
-Markdown URL: https://xtz690.github.io/gpx-compass/manual/USER_MANUAL.md
-
-GitHub Pagesは従来どおり `main` / リポジトリルートから公開します。
-クイックスタート、サイトトップ、プライバシーポリシーの既存HTMLはそのまま配信します。
-Jekyllをローカルで使える場合は、リポジトリルートで `jekyll serve` により表示を確認できます。
+GitHub Pagesの公開元は `main` のルートです。生成HTMLはコミットしません。

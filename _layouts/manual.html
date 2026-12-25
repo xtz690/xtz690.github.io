@@ -7,6 +7,7 @@
 {%- assign manual_locale = paragraphs[1] | strip -%}
 {%- assign manual_update = paragraphs[2] | strip -%}
 {%- assign manual_html = paragraphs | shift | shift | shift | join: paragraph_break | markdownify -%}
+{%- assign manual_html = manual_html | replace: 'https://xtz690.github.io/gpx-compass/manual/images/', 'images/' | replace: '<img ', '<img loading="lazy" decoding="async" ' -%}
 {%- assign manual_html = manual_html | replace_first: '<h2>目次</h2>', '<nav class="toc" aria-label="マニュアルの目次"><h2>目次</h2>' | replace_first: '</ul>', '</ul></nav>' -%}
 {%- assign manual_html = manual_html | replace: '<table>', '<p class="table-hint">この表は左右にスクロールできます。</p><div class="table-wrap" tabindex="0" role="region" aria-label="説明表"><table>' | replace: '</table>', '</table></div>' | replace: '<th>', '<th scope="col">' -%}
 <!doctype html>
@@ -22,20 +23,20 @@
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
-  <nav class="wrap brand" aria-label="サイト内の案内"><a href="/">GPX Compass</a><a href="/gpx-compass/">クイックスタート</a><a href="/privacy-policy/">プライバシーポリシー</a></nav>
+  <nav class="wrap brand" aria-label="サイト内の案内"><a href="/">GPX Compass</a><a href="#quick-start">クイックスタート</a><a href="/privacy-policy/">プライバシーポリシー</a></nav>
   <header><div class="wrap">
-    <p class="eyebrow">ANDROID · iOS · USER MANUAL</p>
+    <p class="eyebrow">GPX COMPASS　／　Android・iPhone</p>
     <h1>{{ manual_title | escape }}</h1>
-    <p>画面の読み方から、ルート・記録・共有・設定まで。</p>
+    <p>GPXを開くところから、走行後にログを見返すところまで。</p>
     <p class="meta">{{ manual_locale | escape }} · {{ manual_update | escape }}</p>
   </div></header>
   <main id="main" class="wrap">
-    <div class="tools"><a href="USER_MANUAL.md" download>Markdown原本をダウンロード</a><a href="/gpx-compass/">クイックスタートガイド</a></div>
+    <nav class="tools" aria-label="ページ内の案内"><a href="#quick-start">第1章から始める</a><a href="#contents">目次</a><a href="#troubleshooting">困ったとき</a><a href="USER_MANUAL.md" download>Markdown版をダウンロード</a></nav>
     <p class="table-hint">幅の広い表は、左右にスクロールして読めます。</p>
     <article aria-label="操作マニュアル本文">
-{{ manual_html }}
+{{ manual_html | replace: '</h2>', '</h2><a class="return" href="#contents">目次へ戻る</a>' | remove_first: '<a class="return" href="#contents">目次へ戻る</a>' }}
     </article>
   </main>
-  <footer><div class="wrap"><p><a href="/gpx-compass/">クイックスタート</a> · <a href="USER_MANUAL.md" download>Markdown原本</a> · <a href="#main">先頭へ戻る</a></p><p>アプリの「このアプリについて」から開けます。専用リンクがない版では「使い方」から、このサイトのマニュアルリンクへ進んでください。</p></div></footer>
+  <footer><div class="wrap"><p><a href="#quick-start">クイックスタート</a> · <a href="USER_MANUAL.md" download>Markdown原本</a> · <a href="#main">先頭へ戻る</a></p><p>アプリの「このアプリについて」から開けます。「使い方」は第1章、「マニュアル」は全体の入口です。</p></div></footer>
 </body>
 </html>

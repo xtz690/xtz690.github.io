@@ -66,6 +66,27 @@
       tr { break-inside: avoid; }
     }
 
+    .screens { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin: 24px 0 32px; }
+    .screens figure { margin: 0; flex: 0 1 265px; }
+    .screens .wide { flex-basis: 660px; align-self: center; }
+    .screens a, .screens img { display: block; }
+    .screens a { cursor: zoom-in; }
+    .screens img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    .screens figcaption { font-size: .9rem; line-height: 1.6; margin-top: 8px; color: var(--muted); }
+    .screens a:hover img { outline: 2px solid var(--blue); }
+    .return { display: inline-block; margin-bottom: 14px; font-size: .9rem; }
+    h2:has(+ .return) { margin-bottom: 4px; }
+    article p:has(> a[id]:only-child) { margin: 0; }
+    article a[id] { display: block; }
+    blockquote { margin: 20px 0; padding: 14px 16px; background: #fff8e6; border-left: 4px solid #c2740c; }
+    blockquote p { margin: 0; }
+    @media print {
+      .screens { gap: 12px; }
+      .screens figure { break-inside: avoid; flex-basis: 29%; }
+      .screens .wide { flex-basis: 63%; }
+      .return, .table-hint { display: none; }
+    }
+
     /* Explicit Markdown anchors remain stable across renderer changes. */
     a[id] { scroll-margin-top: 24px; }
     @media (max-width: 640px) {
